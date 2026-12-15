@@ -3,6 +3,12 @@
   "displayName": "Taxgentic",
   "version": "1.0.0",
   "description": "Research U.S. federal and state tax law in Claude, with links to the authorities behind each finding.",
+  "icon": "./.claude-plugin/icon.png",
+  "homepage": "https://taxgentic.ai/docs/",
+  "repository": "https://github.com/taxgentic/claude-plugin",
+  "documentationUrl": "https://taxgentic.ai/docs/claude/",
+  "supportUrl": "https://taxgentic.ai/docs/#troubleshooting",
+  "keywords": ["tax research", "U.S. tax law", "citations", "MCP"],
   "privacyPolicyUrl": "https://taxgentic.ai/privacy/",
   "author": {
     "name": "Taxgentic",
