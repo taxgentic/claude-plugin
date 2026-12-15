@@ -1,9 +1,13 @@
 ---
-name: tax-research
-description: Research U.S. federal or state tax law with Taxgentic. Use when asked to find or verify a tax provision, locate official guidance, or check which authority applies to a tax year or jurisdiction.
+name: taxgentic-research
+description: Use for any substantive tax question, including ordinary questions about filing, deductions, credits, or tax rules and tax issues embedded in another task. Use even if the user does not ask for research. Do not use for mere mentions of tax that raise no tax question.
 ---
 
 # Tax research
+
+Loading or invoking this skill does not authorize spending credits or sending taxpayer data.
+
+Before any Taxgentic connector call, establish that the lookup concerns U.S. federal or state tax authority. If the jurisdiction is unclear, ask a focused question before using the connector. For a mixed-jurisdiction question, use the connector only for the separable U.S. federal or state part and omit unsupported issues from its inputs. Explain the coverage limit when relevant. Do not use the connector if no supported part can be isolated.
 
 1. Identify the question, jurisdiction, and tax year or effective date. Ask a focused question if a missing fact could change the answer. Include only facts needed for the lookup. Replace taxpayer and client details with nonidentifying facts; never send names, taxpayer IDs, credentials, or return documents.
 2. Honor Claude's tool permissions and the user's spending limits. `balance` is free; `search`, `citation_search`, and `keyword_search` can spend credits even on an empty result. Use the fewest lookups needed and call a billable tool only within the user's authorization. If authorization or the remaining budget is unclear, ask before spending. A positive balance is not consent to spend. Stop if Taxgentic reports `insufficient_balance` or `onboarding_incomplete`, and tell the user to check billing or finish account setup. If the connector is unavailable or needs authentication, ask the user to connect or reconnect through Taxgentic's OAuth flow. Do not ask for credentials, bypass permissions, billing, or access controls, or retry a billable call automatically.
