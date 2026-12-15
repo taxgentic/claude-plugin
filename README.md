@@ -6,7 +6,9 @@ Research U.S. federal and state tax law with the Taxgentic connector and a skill
 
 Open the plugin in Claude and add or connect **Taxgentic** under **Connectors**. Sign in to your Taxgentic account and approve access through OAuth. You do not need an API key or a client secret. On Team and Enterprise, an owner adds the connector for the organization first, and members connect with their own Taxgentic accounts.
 
-In Claude Code, load a local copy with `claude --plugin-dir ./claude-plugin` from its parent folder. Use `/mcp` to connect or check the connection, and `/taxgentic:tax-research` to invoke the skill. See the [Taxgentic setup guide](https://taxgentic.ai/docs/claude/) for account setup and troubleshooting.
+In Claude Code, load a local copy with `claude --plugin-dir ./claude-plugin` from its parent folder. Use `/mcp` to connect or check the connection, and `/taxgentic:taxgentic-research` to invoke the skill. See the [Taxgentic setup guide](https://taxgentic.ai/docs/claude/) for account setup and troubleshooting.
+
+Claude can load the skill for any substantive tax question, even one that comes up during another task. The connector covers only U.S. federal and state tax authority. Loading or invoking the skill does not authorize spending credits or sending taxpayer data.
 
 Try: “Find IRC § 280A(g) as applicable to tax year 2025. Quote the operative text and link to the official source.”
 
