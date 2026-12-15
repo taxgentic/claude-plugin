@@ -1,0 +1,11 @@
+{
+  "name": "taxgentic",
+  "displayName": "Taxgentic",
+  "version": "1.0.0",
+  "description": "Research U.S. federal and state tax law in Claude, with links to the authorities behind each finding.",
+  "privacyPolicyUrl": "https://taxgentic.ai/privacy/",
+  "author": {
+    "name": "Taxgentic",
+    "url": "https://taxgentic.ai"
+  }
+}
