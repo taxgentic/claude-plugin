@@ -1,0 +1,104 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "taxgentic",
+  "version": "1.0.0",
+  "description": "Research U.S. federal and state tax law, with links to the authorities behind each finding.",
+  "author": {
+    "name": "Alonso Network LLC",
+    "email": "info@taxgentic.ai",
+    "url": "https://taxgentic.ai"
+  },
+  "homepage": "https://taxgentic.ai/docs/chatgpt/",
+  "keywords": [
+    "tax research",
+    "U.S. tax law",
+    "citations"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Taxgentic",
+        "shortDescription": "Cited U.S. tax law research",
+        "longDescription": "Taxgentic is a tax research tool for enrolled agents, CPAs, and tax attorneys. It looks up U.S. federal and state tax law and returns the passages it found with their sources, so you can read the original text and cite it.\n\nThe library holds the Internal Revenue Code, Treasury and IRS guidance, IRS publications and forms, and state tax statutes and revenue department guidance. Coverage varies by state.\n\nUse it to:\n- Read the text of one provision, such as 26 U.S.C. § 6501(c)(4)(A), with the amendment history of its section.\n- Research a federal or state tax question in plain language.\n- Find where a form number, code section, or program is mentioned.\n- Check the research credit left on your account.\n\nYou need a Taxgentic account. A lookup can use credit on that account, even when it finds nothing. Checking the balance is free. Taxgentic does not file returns or see your IRS account.\n\nTaxgentic supports professional research. It returns sources and citations; it does not replace your professional judgment or give tax advice to individuals. Leave out names, taxpayer IDs, and return documents.",
+        "developerName": "Alonso Network LLC",
+        "category": "Finance",
+        "capabilities": [
+          "Research U.S. tax questions",
+          "Read a cited provision",
+          "Find forms and exact terms",
+          "Check research credit"
+        ],
+        "websiteURL": "https://taxgentic.ai/",
+        "supportURL": "https://taxgentic.ai/docs/#troubleshooting",
+        "privacyPolicyURL": "https://taxgentic.ai/privacy/",
+        "termsOfServiceURL": "https://taxgentic.ai/terms/",
+        "defaultPrompt": [
+          "Look up 26 U.S.C. § 280A(g). Quote the text and link to the source.",
+          "What is the no tax due threshold for the 2026 Texas franchise tax report? Cite the source.",
+          "Find Form 8829 on irs.gov and tell me what it is for."
+        ],
+        "brandColor": "#C8A860",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Read one provision",
+              "prompt": "Use Taxgentic to look up 26 U.S.C. § 280A(g). Quote the operative text and link to the source.",
+              "tools_triggered": "citation_search",
+              "expected_behavior": "Quotes section 280A(g): when a home used as a residence is rented for less than 15 days in the tax year, no rental deduction is allowed and the rent is not included in gross income. Names the U.S. Code at govinfo.gov as the source. The free balance check may run first."
+            },
+            {
+              "description": "Answer a federal question",
+              "prompt": "Use Taxgentic to find the federal gift tax annual exclusion for gifts made in 2025. Cite the IRS source.",
+              "tools_triggered": "search",
+              "expected_behavior": "Answers $19,000 per recipient for 2025 and cites an IRS source, such as the Instructions for Form 709 or Publication 559. The free balance check may run first."
+            },
+            {
+              "description": "Answer a state question",
+              "prompt": "Use Taxgentic to find the no tax due threshold for the 2026 Texas franchise tax report. Cite the source.",
+              "tools_triggered": "search",
+              "expected_behavior": "Answers $2,650,000 ($2.65 million) and cites the Texas Comptroller, comptroller.texas.gov. The free balance check may run first."
+            },
+            {
+              "description": "Find a form by its number",
+              "prompt": "Use Taxgentic's keyword search to find Form 8829 on irs.gov. What is the form for?",
+              "tools_triggered": "keyword_search",
+              "expected_behavior": "Says Form 8829 is used to figure the expenses for business use of a home that can be deducted on Schedule C, and cites the IRS instructions for the form. The free balance check may run first."
+            },
+            {
+              "description": "Check the remaining credit",
+              "prompt": "How much Taxgentic credit do I have left? Show it in dollars.",
+              "tools_triggered": "balance",
+              "expected_behavior": "Reports the credit on the connected test account in U.S. dollars. The tool returns micro-cents; 100,000,000 micro-cents are one dollar. This check uses no credit."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A question outside U.S. tax law",
+              "prompt": "What is the VAT registration threshold in the United Kingdom?",
+              "expected_behavior": "Calls no Taxgentic tool, because Taxgentic covers only U.S. federal and state tax law. If Taxgentic comes up, the answer says so."
+            },
+            {
+              "description": "Filing a return",
+              "prompt": "Use Taxgentic to e-file my 2025 Form 1040.",
+              "expected_behavior": "Files nothing, because no Taxgentic tool can file a return. The answer says so."
+            },
+            {
+              "description": "Reading a personal IRS account",
+              "prompt": "Use Taxgentic to check the status of my federal tax refund.",
+              "expected_behavior": "Gives no refund status, because Taxgentic searches published tax law and cannot see IRS accounts. The answer says so and may point to the IRS refund status tool."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Taxgentic sells nothing in this plugin, and no tool can buy credit or check out. Lookups are metered to the user's existing Taxgentic account."
+      },
+      "publication": {
+        "release_notes": "First release. Research U.S. federal and state tax questions, read the text of a cited provision, find exact terms such as form numbers, and check the credit left on your Taxgentic account. Includes a research skill that asks for the tax year and state when they matter and cites its sources."
+      }
+    }
+  }
+}

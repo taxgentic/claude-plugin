@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "taxgentic": {
+      "type": "streamable-http",
+      "url": "https://mcp.taxgentic.ai",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://auth.taxgentic.ai/as/authorize",
+            "tokenUrl": "https://auth.taxgentic.ai/as/token",
+            "client": {
+              "mode": "cimd"
+            },
+            "defaultScopes": [
+              "mcp:tools",
+              "search"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
