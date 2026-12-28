@@ -34,9 +34,9 @@ jobs:
           ref: ${{ needs.release.outputs.tag }}
           persist-credentials: false
 
-      - run: scripts/build-openai-zip.sh
+      - run: git archive --format=zip --output=taxgentic-openai.zip HEAD -- plugin.json mcp.json skills assets
 
-      - run: gh release upload "$TAG" dist/taxgentic-openai.zip --clobber
+      - run: gh release upload "$TAG" taxgentic-openai.zip --clobber
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.release.outputs.tag }}
