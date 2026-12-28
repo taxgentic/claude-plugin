@@ -21,6 +21,6 @@ Each plugin has its own branch, because Claude's plugin directory accepts only t
 Both plugins use the same `skills` folder. Change it on `claude` first, then copy it.
 
 1. On `claude`: change the skill, raise `version` in `.claude-plugin/plugin.json`, and merge.
-2. On `openai`: run `git fetch origin && git checkout origin/claude -- skills`, commit it as `fix:` or `feat:`, and merge.
-3. On `openai`: merge the release pull request that opens by itself. The new ZIP is then on the release.
+2. On `openai`: run `git fetch origin && git restore --source=origin/claude --staged --worktree -- skills`, update `release_notes` in `plugin.json`, and merge with a title that starts with `fix:` or `feat:`.
+3. On `openai`: merge the release pull request that opens by itself. The new ZIP is on the release when the Release workflow is done.
 4. Upload the ZIP in OpenAI's portal.
