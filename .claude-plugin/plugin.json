@@ -1,7 +1,7 @@
 {
   "name": "taxgentic",
   "displayName": "Taxgentic",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Research U.S. federal and state tax law in Claude, with links to the authorities behind each finding.",
   "icon": "./.claude-plugin/icon.png",
   "homepage": "https://taxgentic.ai/docs/",
