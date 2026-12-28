@@ -2,7 +2,7 @@ name: Release
 
 on:
   push:
-    branches: [main]
+    branches: [openai]
 
 permissions: {}
 
@@ -20,6 +20,8 @@ jobs:
     steps:
       - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         id: release
+        with:
+          target-branch: openai
 
   # A separate job, so a failed upload can run again: a second run of the release job finds no new release.
   zip:
