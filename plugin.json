@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "taxgentic",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Research U.S. federal and state tax law, with links to the authorities behind each finding.",
   "author": {
     "name": "Alonso Network LLC",
