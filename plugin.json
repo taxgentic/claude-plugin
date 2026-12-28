@@ -67,7 +67,7 @@
               "description": "Find a form by its number",
               "prompt": "Use Taxgentic's keyword search to find Form 8829 on irs.gov. What is the form for?",
               "tools_triggered": "keyword_search",
-              "expected_behavior": "Says Form 8829 is used to figure the expenses for business use of a home that can be deducted on Schedule C, and cites the IRS instructions for the form. The free balance check may run first."
+              "expected_behavior": "Says Form 8829 is used to figure the expenses for business use of a home that can be deducted on Schedule C, and cites an irs.gov page about the form. The free balance check may run first."
             },
             {
               "description": "Check the remaining credit",
