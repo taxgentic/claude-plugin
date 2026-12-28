@@ -19,14 +19,15 @@
       "interface": {
         "displayName": "Taxgentic",
         "shortDescription": "Cited U.S. tax law research",
-        "longDescription": "Taxgentic is a tax research tool for enrolled agents, CPAs, and tax attorneys. It looks up U.S. federal and state tax law and returns the passages it found with their sources, so you can read the original text and cite it.\n\nThe library holds the Internal Revenue Code, Treasury and IRS guidance, IRS publications and forms, and state tax statutes and revenue department guidance. Coverage varies by state.\n\nUse it to:\n- Read the text of one provision, such as 26 U.S.C. § 6501(c)(4)(A), with the amendment history of its section.\n- Research a federal or state tax question in plain language.\n- Find where a form number, code section, or program is mentioned.\n- Check the research credit left on your account.\n\nYou need a Taxgentic account. A lookup can use credit on that account, even when it finds nothing. Checking the balance is free. Taxgentic does not file returns or see your IRS account.\n\nTaxgentic supports professional research. It returns sources and citations; it does not replace your professional judgment or give tax advice to individuals. Leave out names, taxpayer IDs, and return documents.",
+        "longDescription": "Taxgentic is a tax research tool for enrolled agents, CPAs, and tax attorneys. It looks up U.S. federal and state tax law and returns the passages it found with their sources, so you can read the original text and cite it.\n\nThe library holds the Internal Revenue Code, Treasury and IRS guidance, IRS publications and forms, and state tax statutes and revenue department guidance. Coverage varies by state.\n\nUse it to:\n- Read the text of one provision, such as 26 U.S.C. § 6501(c)(4)(A), with the amendment history of its section.\n- Research a federal or state tax question in plain language.\n- Find where a form number, code section, or program is mentioned.\n- Check the research credit left on your account.\n- Report a missing source or a wrong or outdated answer to the Taxgentic team.\n\nYou need a Taxgentic account. A lookup can use credit on that account, even when it finds nothing. Checking the balance and sending a report are free. Taxgentic does not file returns or see your IRS account.\n\nTaxgentic supports professional research. It returns sources and citations; it does not replace your professional judgment or give tax advice to individuals. Leave out names, taxpayer IDs, and return documents.",
         "developerName": "Alonso Network LLC",
         "category": "Finance",
         "capabilities": [
           "Research U.S. tax questions",
           "Read a cited provision",
           "Find forms and exact terms",
-          "Check research credit"
+          "Check research credit",
+          "Report a gap to Taxgentic"
         ],
         "websiteURL": "https://taxgentic.ai/",
         "supportURL": "https://taxgentic.ai/docs/#troubleshooting",
@@ -97,7 +98,7 @@
         "commerce_description": "Taxgentic sells nothing in this plugin, and no tool can buy credit or check out. Lookups are metered to the user's existing Taxgentic account."
       },
       "publication": {
-        "release_notes": "First release. Research U.S. federal and state tax questions, read the text of a cited provision, find exact terms such as form numbers, and check the credit left on your Taxgentic account. Includes a research skill that asks for the tax year and state when they matter and cites its sources."
+        "release_notes": "Research U.S. federal and state tax questions, read the text of a cited provision, find exact terms such as form numbers, and check the credit left on your Taxgentic account. Includes a research skill that asks for the tax year and state when they matter and cites its sources. When Taxgentic lacks a source or gives a wrong answer, the skill can report it to the Taxgentic team after asking you. Reports are free."
       }
     }
   }
